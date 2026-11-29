@@ -1,0 +1,5 @@
+{
+  "name": "aidlc-plugin",
+  "version": "1.0.0",
+  "description": "Centralized Devin plugin for AI-DLC 33-stage execution, single-agent selection, and future ADK skills"
+}
