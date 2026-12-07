@@ -1,5 +1,22 @@
 {
   "name": "aidlc-plugin",
-  "version": "1.0.0",
-  "description": "Centralized Devin plugin for AI-DLC 33-stage execution, single-agent selection, and future ADK skills"
+  "displayName": "AI-DLC Workflow",
+  "version": "2.0.0",
+  "description": "AI-DLC (AI-Driven Development Life Cycle) workflow for Devin: one conductor skill routes each request to an unchanged AI-DLC agent and runs it through the shared AI-DLC stages, protocols and gates.",
+  "shortDescription": "Stage-based AI-DLC workflow with agent routing",
+  "author": {
+    "name": "VijayKumar030"
+  },
+  "homepage": "https://github.com/VijayKumar030/aidlc-plugin",
+  "repository": "https://github.com/VijayKumar030/aidlc-plugin",
+  "license": "MIT-0",
+  "keywords": [
+    "aidlc",
+    "ai-dlc",
+    "workflow",
+    "sdlc",
+    "agents",
+    "orchestration"
+  ],
+  "skills": "./skills"
 }

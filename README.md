@@ -1,25 +1,56 @@
-# AI-DLC Devin Plugin
+# aidlc-plugin
 
-This plugin centralizes AI-DLC workflow routing and agent skills.
+AI-DLC workflow for Devin. One conductor skill routes each request to one
+AI-DLC agent and runs it through the shared AI-DLC stages, protocols and
+gates. The agents and shared assets are synced unchanged from
+[VijayKumar030/aidlc-workflows](https://github.com/VijayKumar030/aidlc-workflows).
 
-## Skills
+## Layout
 
-- `/aidlc` - full AI-DLC runs when no single agent is targeted; explicit agent names and clear single-agent intent route to one matching skill instead.
-- `aidlc-product-agent` - product discovery and requirements.
-- `aidlc-design-agent` - design and UX work.
-- `aidlc-delivery-agent` - delivery planning and coordination.
-- `aidlc-architect-agent` - architecture planning and tradeoffs.
-- `aidlc-aws-platform-agent` - AWS platform and infrastructure.
-- `aidlc-compliance-agent` - compliance and policy review.
-- `aidlc-devsecops-agent` - security-integrated delivery.
-- `aidlc-developer-agent` - implementation and debugging.
-- `aidlc-quality-agent` - quality assurance and test strategy.
-- `aidlc-pipeline-deploy-agent` - CI/CD, rollout, and release.
-- `aidlc-operations-agent` - production operations and reliability.
-- `aidlc-product-lead-agent` - product leadership and prioritization.
-- `aidlc-architecture-reviewer-agent` - architecture review and governance.
-- `adaptive-workflows` - adaptive workflow selection and routing.
+```
+aidlc-plugin/
+├── .devin-plugin/plugin.json   # manifest
+├── AGENTS.md                   # always-on workflow rules
+├── rules/aidlc-routing.md      # stage/intent -> agent routing
+├── agents/                     # 14 AI-DLC agents (unchanged copies of core/agents)
+├── aidlc-core/
+│   ├── stages/                 # 33 stage files by phase, scopes/, INDEX.md (generated)
+│   ├── protocols/              # stage protocols + conductor.md
+│   ├── gates/                  # gate index (README.md) + sensors/
+│   ├── templates/              # onboarding templates
+│   ├── knowledge/              # per-agent + shared knowledge, memory/
+│   └── tools/                  # AI-DLC engine sources (reference)
+├── skills/aidlc/SKILL.md       # the only skill: workflow conductor
+└── scripts/                    # sync-aidlc.sh, build-index.py
+```
 
-## Adding future ADK skills
+## Flow
 
-Add a future skill as a new folder under `skills/`, for example `skills/my-adk-skill/SKILL.md`. Give it its own YAML frontmatter and precise use and exclusion boundaries. Do not alter existing skill folders or files and do not modify `<AIDLC_REPO_PATH>`, existing AI-DLC repositories or agents, or the previously customized AI-DLC architect agent.
+```
+User request -> aidlc skill -> rules/aidlc-routing.md -> agents/<agent>.md
+             -> aidlc-core stage + protocols + gates -> artifacts + approval gate
+```
+
+## Usage
+
+- `/aidlc` runs the full workflow, filtered by the chosen scope.
+- `/aidlc <stage-slug>` runs one stage, e.g. `/aidlc code-generation`.
+- Name an agent ("use aidlc-quality-agent to ...") to run only that agent.
+- Any other SDLC request is routed by intent to one agent.
+
+## Updating from AI-DLC
+
+```bash
+scripts/sync-aidlc.sh ../aidlc-workflows
+```
+
+This re-copies agents and shared assets and regenerates
+`aidlc-core/stages/INDEX.md`. A new agent added upstream is picked up with no
+plugin change: the conductor reads its stage from INDEX and falls back to its
+`description` for intent routing. Add a row to `rules/aidlc-routing.md` only
+to give it explicit intent signals.
+
+## License
+
+AI-DLC content under `agents/` and `aidlc-core/` is MIT No Attribution
+(`aidlc-core/LICENSE`).
